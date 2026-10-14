@@ -1,0 +1,32 @@
+
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "chess-battel",
+          "appId": "1:55841494431:android:2a76a54f27580c5384d9aa",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "chess-battel",
+          "configurations": {
+            "android": "1:55841494431:android:2a76a54f27580c5384d9aa",
+            "ios": "1:55841494431:ios:9d95ed9a2133356e84d9aa",
+            "macos": "1:55841494431:ios:9d95ed9a2133356e84d9aa",
+            "web": "1:55841494431:web:70d1365347105edd84d9aa",
+            "windows": "1:55841494431:web:92f00d64d6392f7584d9aa"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default"
+    }
+  ]
+}

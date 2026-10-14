@@ -1,0 +1,33 @@
+Android custom deep link setup
+================================
+
+Add the following intent-filter inside the MAIN/LAUNCHER activity in
+android/app/src/main/AndroidManifest.xml, within the existing <activity>:
+
+<intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="chessbattle" android:host="tournament" />
+</intent-filter>
+
+The shared link format is:
+chessbattle://tournament/<TOURNAMENT_DOCUMENT_ID>
+
+This custom scheme opens the app when installed and registered. It is not a
+verified HTTPS App Link and will not reliably open the app from every browser.
+For universal HTTPS links, configure a domain you own, Android assetlinks.json,
+and the matching host/path in the manifest.
+
+Firebase Cloud Messaging server delivery setup
+===============================================
+Deploy the functions/ directory using Firebase CLI:
+  cd functions
+  npm install
+  firebase deploy --only functions:sendUserNotification
+
+The function sends push notifications when a Firestore notification document is
+created under users/{uid}/notifications/{notificationId}. Ensure Firestore rules
+permit each authenticated user to read their own notifications, while clients
+cannot write arbitrary fcmToken values for other users. Test on a real Android
+device and allow notifications when prompted.
